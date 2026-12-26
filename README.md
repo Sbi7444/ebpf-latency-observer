@@ -1,6 +1,18 @@
 # eBPF Latency Observer
 
-Low-overhead Linux syscall latency observer, scheduler profiler, and producer/consumer visualization suite.
+How much time does a Linux process spend waiting on system calls? This C and eBPF profiler records syscall latency and scheduler activity, then visualizes them in a browser.
+
+## Try it in 30 seconds
+
+Download [demo.html](demo.html) using **Download raw file** and open it in a browser. No installation, network access or administrator privileges are required. The demo replays recorded Linux data and never inspects your computer.
+
+1. Choose `market-data-unix-consumer.json` and press **Play**.
+2. Drag the timeline to inspect one second of activity in **Latency**.
+3. Open **IPC comparison** to compare shared memory, UNIX sockets and TCP across the workloads.
+
+The [benchmark report](REPORT.md) covers 18 captures, 576 one-second samples and 151,406 matched syscalls. For live profiling on Linux, see [Quick Start](#quick-start). Rebuild the offline demo with `python3 dashboard/export_demo.py`.
+
+## How it works
 
 * **Core collector (`observer`)**: attaches to a Linux PID in C using eBPF and `libbpf`, times every syscall (`sys_enter` / `sys_exit`), aggregates 5-bucket duration histograms per CPU, and emits one JSON line per interval in the benchmark format.
 * **Extended profiler (`profiler`)**: adds per-syscall latency breakdowns (32-bin log histograms), per-thread scheduler residency accounting (`run_ns`, `ready_ns`, `blocked_ns`), context switches, CPU migrations, page faults, folded/procfs RSS, slow-call ring-buffer evidence, selective user-space stack traces, device/inode I/O attribution, block I/O latency, and descendant tracking.
