@@ -1,0 +1,21 @@
+{"kernel": "6.18.58.1-microsoft-standard-WSL2", "arch": "x86_64", "cpus": 22, "seconds": 3, "threads": 2, "threshold_us": 1000, "repeat": 3, "compiler": "13.3.0"}
+{"trial": 1, "calls": 40102656, "wall_ns": 3000070395, "cpu_percent": 110.81, "peak_kib": 21580, "samples": 156651, "p50_ns": 85, "p99_ns": 237, "p999_ns": 1087, "calls_s": 13367238, "mode": "none"}
+{"trial": 1, "calls": 16302080, "wall_ns": 3000118537, "cpu_percent": 160.79, "peak_kib": 21580, "samples": 63680, "p50_ns": 257, "p99_ns": 623, "p999_ns": 2132, "calls_s": 5433812, "mode": "baseline", "records": 4, "dropped": null, "reported_calls": 15992568}
+{"trial": 1, "calls": 21653504, "wall_ns": 3000172259, "cpu_percent": 148.54, "peak_kib": 21580, "samples": 84584, "p50_ns": 176, "p99_ns": 444, "p999_ns": 1740, "calls_s": 7217420, "mode": "profile", "records": 5, "dropped": 0, "reported_calls": 21654197}
+{"trial": 1, "calls": 21526784, "wall_ns": 3000119783, "cpu_percent": 149.45, "peak_kib": 21580, "samples": 84089, "p50_ns": 175, "p99_ns": 451, "p999_ns": 1971, "calls_s": 7175308, "mode": "trace", "records": 5, "dropped": 0, "reported_calls": 21527473}
+{"trial": 1, "calls": 21899776, "wall_ns": 3001153402, "cpu_percent": 145.8, "peak_kib": 22460, "samples": 85546, "p50_ns": 174, "p99_ns": 444, "p999_ns": 1732, "calls_s": 7297120, "mode": "dashboard", "polls": 12, "last_seq": 3, "records": 5, "dropped": 0, "reported_calls": 21900477}
+{"trial": 2, "calls": 16113664, "wall_ns": 3001015683, "cpu_percent": 162.32, "peak_kib": 24476, "samples": 62944, "p50_ns": 255, "p99_ns": 617, "p999_ns": 2300, "calls_s": 5369403, "mode": "baseline", "records": 4, "dropped": null, "reported_calls": 15872412}
+{"trial": 2, "calls": 21419776, "wall_ns": 3000108942, "cpu_percent": 148.64, "peak_kib": 24476, "samples": 83671, "p50_ns": 177, "p99_ns": 439, "p999_ns": 1824, "calls_s": 7139666, "mode": "profile", "records": 5, "dropped": 0, "reported_calls": 21420462}
+{"trial": 2, "calls": 22539264, "wall_ns": 3000147531, "cpu_percent": 145.28, "peak_kib": 24476, "samples": 88044, "p50_ns": 174, "p99_ns": 432, "p999_ns": 1698, "calls_s": 7512719, "mode": "trace", "records": 5, "dropped": 0, "reported_calls": 22539984}
+{"trial": 2, "calls": 24803840, "wall_ns": 3000266265, "cpu_percent": 146.83, "peak_kib": 24476, "samples": 96890, "p50_ns": 177, "p99_ns": 408, "p999_ns": 1331, "calls_s": 8267213, "mode": "dashboard", "polls": 12, "last_seq": 3, "records": 5, "dropped": 0, "reported_calls": 24804629}
+{"trial": 2, "calls": 43774720, "wall_ns": 3000101667, "cpu_percent": 106.63, "peak_kib": 24652, "samples": 170995, "p50_ns": 85, "p99_ns": 212, "p999_ns": 652, "calls_s": 14591079, "mode": "none"}
+{"trial": 3, "calls": 25267968, "wall_ns": 3000101989, "cpu_percent": 145.51, "peak_kib": 24652, "samples": 98703, "p50_ns": 176, "p99_ns": 396, "p999_ns": 1517, "calls_s": 8422370, "mode": "profile", "records": 5, "dropped": 0, "reported_calls": 25268771}
+{"trial": 3, "calls": 25498112, "wall_ns": 3000078139, "cpu_percent": 144.75, "peak_kib": 24652, "samples": 99602, "p50_ns": 173, "p99_ns": 401, "p999_ns": 1253, "calls_s": 8499149, "mode": "trace", "records": 5, "dropped": 0, "reported_calls": 25498922}
+{"trial": 3, "calls": 24638976, "wall_ns": 3002187510, "cpu_percent": 146.27, "peak_kib": 24652, "samples": 96246, "p50_ns": 176, "p99_ns": 402, "p999_ns": 1647, "calls_s": 8207008, "mode": "dashboard", "polls": 12, "last_seq": 3, "records": 5, "dropped": 0, "reported_calls": 24639761}
+{"trial": 3, "calls": 42679040, "wall_ns": 3001068630, "cpu_percent": 108.6, "peak_kib": 24652, "samples": 166715, "p50_ns": 85, "p99_ns": 210, "p999_ns": 729, "calls_s": 14221281, "mode": "none"}
+{"trial": 3, "calls": 18472448, "wall_ns": 3000167063, "cpu_percent": 159.68, "peak_kib": 24652, "samples": 72158, "p50_ns": 255, "p99_ns": 594, "p999_ns": 1986, "calls_s": 6157140, "mode": "baseline", "records": 4, "dropped": null, "reported_calls": 18159512}
+{"mode": "none", "median_calls_s": 14221281, "throughput_loss_percent": 0.0}
+{"mode": "baseline", "median_calls_s": 5433812, "throughput_loss_percent": 61.79}
+{"mode": "profile", "median_calls_s": 7217420, "throughput_loss_percent": 49.25}
+{"mode": "trace", "median_calls_s": 7512719, "throughput_loss_percent": 47.17}
+{"mode": "dashboard", "median_calls_s": 8207008, "throughput_loss_percent": 42.29}

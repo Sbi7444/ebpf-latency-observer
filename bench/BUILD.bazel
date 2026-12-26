@@ -1,0 +1,8 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "stress",
+    srcs = ["stress.c"],
+    copts = ["-O2", "-Wall", "-Wextra", "-Werror"],
+    linkopts = ["-pthread"],
+)

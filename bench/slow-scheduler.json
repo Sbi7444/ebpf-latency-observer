@@ -1,0 +1,1 @@
+{"scenario": "scheduler", "sent": 3423, "received": 3423, "max_delivery_ns": 183358, "seconds": 2, "slow_count": 124, "context_switches": 581773, "dropped": 0, "blocked_ms": 3954.386, "runnable_delay_ms": 6046.143, "minor_faults": 74}

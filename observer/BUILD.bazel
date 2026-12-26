@@ -1,0 +1,116 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+# bpftool often lives in sbin, which isn't usually in PATH
+SET_PATH = 'export PATH="$$PATH:/usr/sbin:/usr/local/sbin"; '
+
+BPFTOOL = "$${BPFTOOL:-bpftool}"
+
+genrule(
+    name = "vmlinux_h",
+    outs = ["vmlinux.h"],
+    cmd = SET_PATH + BPFTOOL + " btf dump file /sys/kernel/btf/vmlinux format c > $@ || exit 1; " +
+          "if grep -q 'struct percpu_counter rss_stat' $@; then echo '#define HAS_FOLDED_RSS 1' >> $@; fi; " +
+          "if grep -q 'unsigned int min_flt;' $@ && grep -q 'unsigned int maj_flt;' $@; then echo '#define HAS_TASK_FAULTS 1' >> $@; fi; " +
+          "if [ $$(uname -m) = x86_64 ]; then echo '#define HAS_X86_FD 1' >> $@; fi",
+    tags = [
+        "no-cache",
+        "no-remote",
+        "no-sandbox",
+    ],
+)
+
+genrule(
+    name = "observer_bpf_o",
+    srcs = [
+        "observer.bpf.c",
+        "buckets.h",
+        "observer.h",
+        ":vmlinux_h",
+    ],
+    outs = ["observer.bpf.o"],
+    cmd = "clang -g -O2 -target bpf -mcpu=v3 -I$(RULEDIR) -c $(location observer.bpf.c) -o $@",
+)
+
+genrule(
+    name = "observer_skel_h",
+    srcs = [":observer_bpf_o"],
+    outs = ["observer.skel.h"],
+    cmd = SET_PATH + BPFTOOL + " gen skeleton $(location :observer_bpf_o) > $@",
+)
+
+cc_library(
+    name = "observer_skel",
+    hdrs = [":observer_skel_h"],
+    includes = ["."],
+)
+
+cc_binary(
+    name = "observer",
+    srcs = [
+        "main.c",
+        "observer.h",
+    ],
+    copts = [
+        "-Wall",
+        "-Wextra",
+    ],
+    linkopts = ["-lbpf"],
+    deps = [":observer_skel"],
+)
+
+genrule(
+    name = "profiler_bpf_o",
+    srcs = [
+        "profiler.bpf.c",
+        "emit.h",
+        "buckets.h",
+        "profiler.h",
+        ":vmlinux_h",
+    ],
+    outs = ["profiler.bpf.o"],
+    cmd = "clang -g -O2 -target bpf -mcpu=v3 -I$(RULEDIR) -c $(location profiler.bpf.c) -o $@",
+)
+
+genrule(
+    name = "profiler_skel_h",
+    srcs = [":profiler_bpf_o"],
+    outs = ["profiler.skel.h"],
+    cmd = SET_PATH + BPFTOOL + " gen skeleton $(location :profiler_bpf_o) > $@",
+)
+
+cc_library(
+    name = "profiler_skel",
+    hdrs = [":profiler_skel_h"],
+    includes = ["."],
+)
+
+cc_binary(
+    name = "profiler",
+    srcs = [
+        "profiler.c",
+        "profile.inc",
+        "symbols.inc",
+        "events.inc",
+        "transport.h",
+        "names.h",
+        "buckets.h",
+        "profiler.h",
+    ],
+    copts = [
+        "-Wall",
+        "-Wextra",
+    ],
+    linkopts = ["-lbpf"],
+    deps = [":profiler_skel"],
+)
+
+genrule(
+    name = "syscall_names",
+    outs = ["names.h"],
+    cmd = """cc -dM -E -include asm/unistd.h - </dev/null | LC_ALL=C sort | awk '/^#define __NR_[a-zA-Z0-9_]+ [0-9]+$$/ && !seen[$$3]++ {print "case " $$3 ": return \\"" substr($$2,6) "\\";"}' > $@""",
+)
+
+cc_binary(
+    name = "gate",
+    srcs = ["gate.c"],
+)

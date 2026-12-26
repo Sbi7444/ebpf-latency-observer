@@ -1,0 +1,8 @@
+strace: Process 60402 attached
+{"scenario":"bursts","sent":7906,"received":7906,"max_delivery_ns":5377085}
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 50.48    0.276137          34      7907           recvfrom
+ 49.52    0.270929          34      7906           sendto
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.547066          34     15813           total

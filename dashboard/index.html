@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eBPF Latency Observer / Kernel latency</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="view.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M1 15h7l4-12 6 22 4-13 3 3h6" fill="none" stroke="currentColor" stroke-width="3"/></svg> eBPF Latency Observer</div>
+<span id="status">Connecting</span>
+<select id="source" aria-label="Capture"></select>
+<button id="mini" title="Open a floating monitor">↗ Overlay</button>
+</header>
+<main>
+<div id="identity"></div>
+<div class="row controls">
+<button id="play">Play</button>
+<input id="seek" type="range" min="0" max="0" value="0" aria-label="Sample">
+<output id="stamp"></output>
+<button id="last">Latest</button>
+<select id="refresh" aria-label="Refresh period"><option value="250">250 ms</option><option value="500">500 ms</option><option value="1000" selected>1 s</option><option value="2000">2 s</option></select>
+</div>
+<div id="feed" hidden></div>
+<div id="metrics"></div>
+<nav><button class="active">Latency</button><button>Threads &amp; CPUs</button><button>Syscalls</button><button>IPC comparison</button><button hidden id="pairTab">Producer / consumer</button></nav>
+<section id="latency"></section>
+<section hidden id="threads"></section>
+<section hidden id="explorer">
+<div id="resources"></div>
+<div class="row"><input id="filter" type="search" placeholder="Find syscall or ID" aria-label="Find syscall or ID"><small>Interval counts · log₂ percentile ranges · peak since attach</small></div>
+<div id="calls"></div>
+</section>
+<section hidden id="ipc"></section>
+<section hidden id="pair"></section>
+<footer>Monotonic durations · Gaps indicate unobserved activity · Select a graph to pause and inspect a sample</footer>
+</main>
+</body></html>

@@ -1,0 +1,5 @@
+{"kernel": "6.18.58.1-microsoft-standard-WSL2", "arch": "x86_64", "cpus": 22, "seconds": 2, "threads": 2, "threshold_us": 1000, "repeat": 3, "compiler": "13.3.0"}
+{"trial": 1, "calls": 25768448, "wall_ns": 2000604947, "cpu_percent": 113.59, "peak_kib": 21660, "samples": 100658, "p50_ns": 87, "p99_ns": 238, "p999_ns": 978, "calls_s": 12880328, "mode": "none"}
+{"trial": 2, "calls": 27107840, "wall_ns": 2001511694, "cpu_percent": 110.52, "peak_kib": 21660, "samples": 105890, "p50_ns": 86, "p99_ns": 237, "p999_ns": 1062, "calls_s": 13543683, "mode": "none"}
+{"trial": 3, "calls": 26691840, "wall_ns": 2000092401, "cpu_percent": 110.09, "peak_kib": 21660, "samples": 104265, "p50_ns": 85, "p99_ns": 238, "p999_ns": 1151, "calls_s": 13345303, "mode": "none"}
+{"mode": "none", "median_calls_s": 13345303, "throughput_loss_percent": 0.0}

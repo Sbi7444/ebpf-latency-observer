@@ -1,0 +1,274 @@
+{
+  "calls_per_trial": 200000,
+  "repeat": 3,
+  "summary": [
+    {
+      "tool": "none",
+      "trials": 3,
+      "expected_loop_syscalls": 200294,
+      "median_wall_ms": 16.03,
+      "slowdown_x": 1.0,
+      "throughput_calls_s": 12498622,
+      "median_reported_calls": null,
+      "median_reported_errors": null,
+      "note": "unobserved baseline"
+    },
+    {
+      "tool": "profiler-economy",
+      "trials": 3,
+      "expected_loop_syscalls": 200294,
+      "median_wall_ms": 28.52,
+      "slowdown_x": 1.78,
+      "throughput_calls_s": 7024074,
+      "median_reported_calls": 200301,
+      "median_reported_errors": 196,
+      "note": "in-kernel BPF aggregation"
+    },
+    {
+      "tool": "profiler-profile",
+      "trials": 3,
+      "expected_loop_syscalls": 200294,
+      "median_wall_ms": 36.77,
+      "slowdown_x": 2.29,
+      "throughput_calls_s": 5446878,
+      "median_reported_calls": 200301,
+      "median_reported_errors": 196,
+      "note": "in-kernel BPF aggregation"
+    },
+    {
+      "tool": "observer",
+      "trials": 3,
+      "expected_loop_syscalls": 200294,
+      "median_wall_ms": 43.86,
+      "slowdown_x": 2.74,
+      "throughput_calls_s": 4566645,
+      "median_reported_calls": 200301,
+      "median_reported_errors": 196,
+      "note": "in-kernel BPF aggregation"
+    },
+    {
+      "tool": "bpftrace",
+      "trials": 3,
+      "expected_loop_syscalls": 200294,
+      "median_wall_ms": 52.41,
+      "slowdown_x": 3.27,
+      "throughput_calls_s": 3821906,
+      "median_reported_calls": 200301,
+      "median_reported_errors": 196,
+      "note": "bpftrace rawtracepoint @start[tid] + hist() filtered by comm (bpftrace pid uses root PID ns)"
+    },
+    {
+      "tool": "perf",
+      "trials": 3,
+      "expected_loop_syscalls": 200294,
+      "median_wall_ms": 624.39,
+      "slowdown_x": 38.96,
+      "throughput_calls_s": 320786,
+      "median_reported_calls": 198251,
+      "median_reported_errors": 196,
+      "note": "WSL2 kernel lacks matching linux-tools; used /usr/lib/linux-tools/6.8.0-155-generic/perf"
+    },
+    {
+      "tool": "strace",
+      "trials": 3,
+      "expected_loop_syscalls": 200294,
+      "median_wall_ms": 12976.4,
+      "slowdown_x": 809.75,
+      "throughput_calls_s": 15435,
+      "median_reported_calls": 200331,
+      "median_reported_errors": 197,
+      "note": "ptrace stop/resume per syscall entry & exit"
+    }
+  ],
+  "trials": [
+    {
+      "wall_ns": 22697362,
+      "reported_calls": null,
+      "reported_errors": null,
+      "note": "unobserved baseline",
+      "tool": "none",
+      "trial": 1,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 28515360,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "in-kernel BPF aggregation",
+      "tool": "profiler-economy",
+      "trial": 1,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 36772256,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "in-kernel BPF aggregation",
+      "tool": "profiler-profile",
+      "trial": 1,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 42111483,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "in-kernel BPF aggregation",
+      "tool": "observer",
+      "trial": 1,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 50554796,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "bpftrace rawtracepoint @start[tid] + hist() filtered by comm (bpftrace pid uses root PID ns)",
+      "tool": "bpftrace",
+      "trial": 1,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 612722837,
+      "reported_calls": 199741,
+      "reported_errors": 195,
+      "note": "WSL2 kernel lacks matching linux-tools; used /usr/lib/linux-tools/6.8.0-155-generic/perf",
+      "tool": "perf",
+      "trial": 1,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 13402432699,
+      "reported_calls": 200331,
+      "reported_errors": 197,
+      "note": "ptrace stop/resume per syscall entry & exit",
+      "tool": "strace",
+      "trial": 1,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 14428030,
+      "reported_calls": null,
+      "reported_errors": null,
+      "note": "unobserved baseline",
+      "tool": "none",
+      "trial": 2,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 27054858,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "in-kernel BPF aggregation",
+      "tool": "profiler-economy",
+      "trial": 2,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 38277391,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "in-kernel BPF aggregation",
+      "tool": "profiler-profile",
+      "trial": 2,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 43860208,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "in-kernel BPF aggregation",
+      "tool": "observer",
+      "trial": 2,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 59496021,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "bpftrace rawtracepoint @start[tid] + hist() filtered by comm (bpftrace pid uses root PID ns)",
+      "tool": "bpftrace",
+      "trial": 2,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 624385308,
+      "reported_calls": 198038,
+      "reported_errors": 197,
+      "note": "WSL2 kernel lacks matching linux-tools; used /usr/lib/linux-tools/6.8.0-155-generic/perf",
+      "tool": "perf",
+      "trial": 2,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 12928212670,
+      "reported_calls": 200331,
+      "reported_errors": 197,
+      "note": "ptrace stop/resume per syscall entry & exit",
+      "tool": "strace",
+      "trial": 2,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 16025287,
+      "reported_calls": null,
+      "reported_errors": null,
+      "note": "unobserved baseline",
+      "tool": "none",
+      "trial": 3,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 29918860,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "in-kernel BPF aggregation",
+      "tool": "profiler-economy",
+      "trial": 3,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 32794261,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "in-kernel BPF aggregation",
+      "tool": "profiler-profile",
+      "trial": 3,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 57564885,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "in-kernel BPF aggregation",
+      "tool": "observer",
+      "trial": 3,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 52406836,
+      "reported_calls": 200301,
+      "reported_errors": 196,
+      "note": "bpftrace rawtracepoint @start[tid] + hist() filtered by comm (bpftrace pid uses root PID ns)",
+      "tool": "bpftrace",
+      "trial": 3,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 642095421,
+      "reported_calls": 198251,
+      "reported_errors": 196,
+      "note": "WSL2 kernel lacks matching linux-tools; used /usr/lib/linux-tools/6.8.0-155-generic/perf",
+      "tool": "perf",
+      "trial": 3,
+      "loop_calls": 200000
+    },
+    {
+      "wall_ns": 12976404005,
+      "reported_calls": 200331,
+      "reported_errors": 197,
+      "note": "ptrace stop/resume per syscall entry & exit",
+      "tool": "strace",
+      "trial": 3,
+      "loop_calls": 200000
+    }
+  ]
+}

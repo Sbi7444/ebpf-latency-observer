@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eBPF Latency Observer · Overlay</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eee9df;font:13px/1.45 system-ui;color:#54545d;font-variant-numeric:tabular-nums}
+main{max-width:330px;margin-left:auto;padding:16px 18px;background:linear-gradient(145deg,#fffaf1 38%,var(--wash,#efe5d6));border:1px solid #e3e1e4;border-radius:15px}
+header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{margin-bottom:13px}strong,b{color:#1e1e25;font-weight:600}
+strong{font-size:17px}small{font-size:11px;color:#686873;letter-spacing:.5px}
+#value{display:block;font-size:23px;margin-top:1px}
+svg{display:block;width:100%;height:44px;margin:6px 0 10px}
+section{padding:5px 0}#note{color:#2b2b35}
+.track{height:3px;background:#e9e8eb;border-radius:2px;margin:6px 0}
+#bar{height:100%;background:#d21d38}
+footer{padding-top:10px;border-top:1px solid #e5e4e6;margin-top:10px;font-size:12px}
+a{color:#c51b35;text-decoration:none}a:hover{text-decoration:underline}
+#state{color:#bc1730;background:#fff0f1;padding:3px 8px;border-radius:12px}#pause{cursor:pointer;color:#b9142e;background:transparent;border:1px solid #efcad0;border-radius:5px;padding:3px 8px}
+</style>
+<main>
+<header><strong><span style="color:#ce1c34">∿</span> Observer</strong><small id="state">Waiting</small><button id="pause">Pause</button></header>
+<small id="mode"></small>
+<section><span id="label">Latency</span><small id="pid"></small></section>
+<b id="value">—</b>
+<svg viewBox="0 0 240 44" preserveAspectRatio="none" aria-label="Recent latency"><defs><linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="0" x2="240" y1="0" y2="0"></linearGradient></defs><path d="M0 42 H240" stroke="#e2e2e8"/><polyline id="line" stroke="url(#shade)" fill="none" stroke-width="2" stroke-linejoin="round"/></svg>
+<section><span id="unit">Rate</span><b id="rate">—</b><span>CPU</span><b id="cpu">—</b></section>
+<section><b id="note"></b><small id="detail"></small></section>
+<div class="track" hidden><div id="bar"></div></div>
+<footer><span id="health">Connecting</span><a id="open" target="_blank" href="/">Dashboard ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),source=Number(new URLSearchParams(location.search).get("source"))||0;
+const hex=/^#[0-9A-Fa-f]{6}$/,gray="#8D8D99";
+$("open").href="/?source="+source;
+let seq=-1, points=[], paused=false, changed=0, live=false, syncing=false;
+function setPaused(value){
+    paused=value;
+    $("pause").textContent=paused?"Resume":"Pause";
+    $("state").textContent=paused?"Paused":"Updating";
+}
+$("pause").onclick=async()=>{
+    if(syncing||seq<1)return;
+    setPaused(!paused);
+    if(!live)return;
+    syncing=true;
+    try{
+        const response=await fetch("/cursor",{method:"POST",headers:{"X-Observer":"1"},
+            body:JSON.stringify({source,paused,selected:paused?seq:null})});
+        if(!response.ok)throw Error();
+    }catch{$("state").textContent="Sync failed"}
+    finally{syncing=false}
+};
+async function update(){
+    try{
+        if(syncing)return;
+        const r=await (await fetch("/peek?source="+source,{signal:AbortSignal.timeout(3000)})).json();
+        if(syncing)return;
+        document.body.style.setProperty("--wash",hex.test(r.wash)?r.wash:"#efe5d6");
+        $("state").style.boxShadow="inset 3px 0 "+(hex.test(r.color)?r.color:gray);
+        live=r.state==="Live";
+        if(live)setPaused(r.paused);
+        else if(paused)return;
+        if(!r.seq){$("state").textContent="Waiting";return}
+        if(seq!==r.seq){
+            seq=r.seq;changed=Date.now();
+            // Keep each point's own grade. Missing values are drawn gray at the baseline.
+            points.push({v:Number.isFinite(r.point)?r.point:0,c:hex.test(r.tint)&&r.point!=null?r.tint:gray});
+            points=points.slice(-60);
+            const max=Math.max(1,...points.map(p=>p.v)),x=i=>240*i/Math.max(1,points.length-1);
+            $("line").setAttribute("points",points.map((p,i)=>[x(i),42-39*p.v/max].join(",")).join(" "));
+            $("shade").innerHTML=points.map((p,i)=>'<stop offset="'+x(i)/240+'" stop-color="'+p.c+'"/>').join("");
+        }
+        for(const k of ["mode","label","value","unit","rate","cpu","note","detail"])$(k).textContent=r[k];
+        $("state").textContent=paused?"Paused":r.state==="Live"&&Date.now()-changed>4000?"No updates":r.state;
+        $("pid").textContent="PID "+r.pid;
+        $("bar").parentElement.hidden=r.progress===null;
+        $("bar").style.width=100*r.progress+"%";
+        $("health").textContent=r.errors+" errors · "+r.lost+" lost"+(r.capped?" · "+r.capped.toLocaleString("en-US")+" capped":"");
+        $("health").style.color=r.alert?"#be1430":r.capped?"#a3620a":"";
+    }catch{$("state").textContent="Offline"}
+    finally{setTimeout(update,1000)}
+}
+update();
+</script></html>

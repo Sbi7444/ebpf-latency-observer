@@ -1,0 +1,118 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="eBPF Latency Observer | Desktop monitor" Width="300" SizeToContent="Height"
+        AllowsTransparency="True" WindowStyle="None" ResizeMode="NoResize"
+        ShowActivated="False" Topmost="True" Background="{x:Null}"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Foreground="#212126" FontFamily="Segoe UI" FontSize="13">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#B71830"/>
+      <Setter Property="Background" Value="#08BD1B36"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="7,4"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="Button">
+          <Border Name="Surface" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Surface" Property="Background" Value="#20D41E3C"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+  </Window.Resources>
+  <!-- Transparent pixels pass clicks through, so only the tab is hit-testable while collapsed. -->
+  <Grid VerticalAlignment="Top">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="278"/><ColumnDefinition Width="22"/></Grid.ColumnDefinitions>
+    <Border ClipToBounds="True">
+      <Border Name="Panel" Visibility="Hidden" BorderBrush="#FFE2D9DC" BorderThickness="1" CornerRadius="16,0,16,16" Padding="16,12">
+        <Border.RenderTransform><TranslateTransform X="278"/></Border.RenderTransform>
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFFFFAF1" Offset="0"/>
+            <GradientStop Color="#FFEFE5D6" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+        <StackPanel>
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Name="ExitButton" Content="&#215;" FontSize="16" ToolTip="Close overlay"/>
+            <Button DockPanel.Dock="Right" Name="Fold" Content="&#8722;" FontSize="16" ToolTip="Compact view"/>
+            <Button DockPanel.Dock="Right" Name="Pin" ToolTip="Pin open">
+              <Path Width="16" Height="16" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                    Data="M5,0 H11 V1.5 L10,2.5 V7 L13,10 V11 H8.6 V15 L8,16 L7.4,15 V11 H3 V10 L6,7 V2.5 L5,1.5 Z"/>
+            </Button>
+            <DockPanel Name="Grip" Background="Transparent" Cursor="SizeAll" ToolTip="Drag to another height or monitor. Double-click to reset.">
+              <Path Data="M0,11 L5,11 8,4 12,17 16,8 19,11 24,11" Stroke="#D31A35" StrokeThickness="2" VerticalAlignment="Center"/>
+              <TextBlock Text="Observer" FontSize="17" FontWeight="SemiBold" Margin="8,0"/>
+              <TextBlock Name="Status" Text="Connecting" FontSize="11" Foreground="#C01831"/>
+            </DockPanel>
+          </DockPanel>
+          <DockPanel Margin="0,12,0,0">
+            <TextBlock Name="Process" DockPanel.Dock="Right" FontSize="11" Foreground="#6A6871"/>
+            <TextBlock Name="Label" Text="Latency" Foreground="#55525B"/>
+          </DockPanel>
+          <TextBlock Name="Latency" FontSize="25" FontWeight="SemiBold" Text="&#8212;"/>
+          <StackPanel Name="Body">
+            <Canvas Width="244" Height="48" Margin="0,6,0,10" ClipToBounds="True">
+              <Line X1="0" X2="244" Y1="46" Y2="46" Stroke="#E3DFE4"/>
+              <Line X1="0" X2="244" Y1="24" Y2="24" Stroke="#F2EEF0"/>
+              <Polygon Name="Area" Fill="#158D8D99"/>
+              <Polyline Name="Trend" Stroke="#8D8D99" StrokeThickness="1.8" StrokeLineJoin="Round"/>
+            </Canvas>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Name="Unit" Text="Rate" Foreground="#65636D" FontSize="12"/>
+                <TextBlock Name="Rate" FontWeight="SemiBold" FontSize="17"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="CPU" Foreground="#65636D" FontSize="12"/>
+                <TextBlock Name="Cpu" FontWeight="SemiBold" FontSize="17"/>
+              </StackPanel>
+            </Grid>
+            <Border Background="#FFF9F2F4" CornerRadius="8" Padding="10,8" Margin="0,12,0,10">
+              <StackPanel>
+                <DockPanel>
+                  <TextBlock Name="Mode" DockPanel.Dock="Right" MaxWidth="125" FontSize="11" Foreground="#984051"/>
+                  <TextBlock Name="Note" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                </DockPanel>
+                <TextBlock Name="Detail" TextWrapping="Wrap" Margin="0,4,0,0" FontSize="12" Foreground="#65535B"/>
+                <ProgressBar Name="Progress" Height="3" Margin="0,7,0,1" Maximum="1" Background="#EADDE1" Foreground="#CB1633" BorderThickness="0"/>
+              </StackPanel>
+            </Border>
+            <DockPanel>
+              <Button Name="Open" DockPanel.Dock="Right" Content="Dashboard &#8599;" FontSize="12"/>
+              <TextBlock Name="Health" FontSize="12" Foreground="#54515A"/>
+            </DockPanel>
+            <DockPanel Margin="0,8,0,0">
+              <TextBlock Text="Opacity" FontSize="11" Foreground="#68656E" Margin="0,0,10,0"/>
+              <Slider Name="OpacityControl" Minimum="0.5" Maximum="1" Value="0.96" ToolTip="Opacity while pinned and not hovered"/>
+            </DockPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Border>
+    <Button Grid.Column="1" Name="Tab" Width="22" Height="64" VerticalAlignment="Top" Background="#8D8D99" Padding="0" ToolTip="Show Observer">
+      <Button.Template><ControlTemplate TargetType="Button">
+        <Border Name="Surface" Background="{TemplateBinding Background}" CornerRadius="8,0,0,8" BorderBrush="#40FFFFFF" BorderThickness="1,1,0,1">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter TargetName="Surface" Property="BorderBrush" Value="#C0FFFFFF"/>
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Button.Template>
+      <Path Name="Arrow" Data="M6,0 L0,6 6,12" Stroke="White" StrokeThickness="2.2" StrokeLineJoin="Round" RenderTransformOrigin="0.5,0.5">
+        <Path.RenderTransform><RotateTransform Angle="0"/></Path.RenderTransform>
+      </Path>
+    </Button>
+  </Grid>
+</Window>
